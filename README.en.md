@@ -14,15 +14,15 @@ Working. `build_excel.py` generates `Simulador_FII.xlsx` with the **Simulador** 
 
 ## Features
 
-- **Investor setup**: salary, average portfolio yield and a suggested contribution of 30% of the salary.
-- **Simulation parameters**: monthly contribution, horizon in years and monthly appreciation rate.
-- **Formula-driven results**: accumulated equity (`FV`), estimated monthly dividends, total actually invested and accumulated interest.
-- **Scenarios**: equity and monthly dividend at 2, 5, 10, 20 and 30 years.
-- **Monthly projection**: 60-row table with equity month by month, used as the chart source.
-- **Line chart**: equity evolution for the first 60 months.
-- **Allocation by profile**: PAPEL, TIJOLO, HÍBRIDOS, FOFs, DESENVOLVIMENTO and HOTELARIAS, with percentage and monthly amount per type.
-- **Perfis tab**: reference table with 3 profiles (Conservative, Moderate, Aggressive) × 6 FII types, read through `VLOOKUP`.
-- **Named ranges**: `aporte`, `qtd_anos`, `taxa_mensal`, `patrimonio`, `rendimento_carteira` and others keep formulas readable.
+- Investor setup: salary, average portfolio yield and a suggested contribution of 30% of the salary.
+- Simulation parameters: monthly contribution, horizon in years and monthly appreciation rate.
+- Formula-driven results: accumulated equity (`FV`), estimated monthly dividends, total actually invested and accumulated interest.
+- Scenarios: equity and monthly dividend at 2, 5, 10, 20 and 30 years.
+- Monthly projection: 60-row table with equity month by month, used as the chart source.
+- Line chart: equity evolution for the first 60 months.
+- Allocation by profile: PAPEL, TIJOLO, HÍBRIDOS, FOFs, DESENVOLVIMENTO and HOTELARIAS, with percentage and monthly amount per type.
+- Perfis tab: reference table with 3 profiles (Conservative, Moderate, Aggressive) × 6 FII types, read through `VLOOKUP`.
+- Named ranges: `aporte`, `qtd_anos`, `taxa_mensal`, `patrimonio`, `rendimento_carteira` and others keep formulas readable.
 
 ## Architecture
 
@@ -52,7 +52,7 @@ The flow is: `build_excel.py` builds the whole workbook; `update_excel.py` and `
 
 ## Repository structure
 
-```
+```text
 excel-para-investimentos/
 ├── build_excel.py             # generates Simulador_FII.xlsx (Simulador + Perfis)
 ├── update_excel.py            # patch: profile dropdown, columns and chart
@@ -94,11 +94,11 @@ There are no automated tests. Manual verification performed:
 
 ## Technical decisions and trade-offs
 
-- **Excel formulas instead of Python calculations**: the user changes the contribution and sees the result immediately, without running anything; in exchange, values cannot be verified without opening Excel.
-- **Named ranges**: `=FV(taxa_mensal,qtd_anos*12,aporte*-1)` is readable and survives row changes; in exchange, names must stay in sync with the cells.
-- **Profiles in a separate tab + `VLOOKUP`**: the allocation table becomes editable data; in exchange, the composite `PROFILE-TYPE` key must be filled (the job of `fix_alocacao.py`).
-- **Patch scripts instead of a single generator**: each layout adjustment is preserved as a script; in exchange, execution order matters and the older patch breaks on the current layout.
-- **Native `openpyxl` chart**: no external image and it updates with the data; in exchange, styling is limited to what the library exposes.
+- Excel formulas instead of Python calculations: the user changes the contribution and sees the result immediately, without running anything; in exchange, values cannot be verified without opening Excel.
+- Named ranges: `=FV(taxa_mensal,qtd_anos*12,aporte*-1)` is readable and survives row changes; in exchange, names must stay in sync with the cells.
+- Profiles in a separate tab + `VLOOKUP`: the allocation table becomes editable data; in exchange, the composite `PROFILE-TYPE` key must be filled (the job of `fix_alocacao.py`).
+- Patch scripts instead of a single generator: each layout adjustment is preserved as a script; in exchange, execution order matters and the older patch breaks on the current layout.
+- Native `openpyxl` chart: no external image and it updates with the data; in exchange, styling is limited to what the library exposes.
 
 ## Known limitations and roadmap
 

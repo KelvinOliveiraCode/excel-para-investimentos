@@ -14,15 +14,15 @@ Funcional. `build_excel.py` gera `Simulador_FII.xlsx` com as abas **Simulador** 
 
 ## Funcionalidades
 
-- **Configuração do investidor**: salário, rendimento médio da carteira e sugestão de aporte de 30% do salário.
-- **Parâmetros da simulação**: aporte mensal, prazo em anos e taxa de valorização mensal.
-- **Resultados por fórmula**: patrimônio acumulado (`FV`), dividendos mensais estimados, total efetivamente investido e juros acumulados.
-- **Cenários**: patrimônio e dividendo mensal em 2, 5, 10, 20 e 30 anos.
-- **Projeção mensal**: tabela de 60 meses com o patrimônio mês a mês, usada como fonte do gráfico.
-- **Gráfico de linha**: evolução do patrimônio nos primeiros 60 meses.
-- **Alocação por perfil**: tabela com PAPEL, TIJOLO, HÍBRIDOS, FOFs, DESENVOLVIMENTO e HOTELARIAS, com percentual e valor mensal por tipo.
-- **Aba Perfis**: tabela de referência com 3 perfis (Conservador, Moderado, Agressivo) × 6 tipos de FII, consultada por `PROCV`.
-- **Ranges nomeados**: `aporte`, `qtd_anos`, `taxa_mensal`, `patrimonio`, `rendimento_carteira`, entre outros, deixam as fórmulas legíveis.
+- Configuração do investidor: salário, rendimento médio da carteira e sugestão de aporte de 30% do salário.
+- Parâmetros da simulação: aporte mensal, prazo em anos e taxa de valorização mensal.
+- Resultados por fórmula: patrimônio acumulado (`FV`), dividendos mensais estimados, total efetivamente investido e juros acumulados.
+- Cenários: patrimônio e dividendo mensal em 2, 5, 10, 20 e 30 anos.
+- Projeção mensal: tabela de 60 meses com o patrimônio mês a mês, usada como fonte do gráfico.
+- Gráfico de linha: evolução do patrimônio nos primeiros 60 meses.
+- Alocação por perfil: tabela com PAPEL, TIJOLO, HÍBRIDOS, FOFs, DESENVOLVIMENTO e HOTELARIAS, com percentual e valor mensal por tipo.
+- Aba Perfis: tabela de referência com 3 perfis (Conservador, Moderado, Agressivo) × 6 tipos de FII, consultada por `PROCV`.
+- Ranges nomeados: `aporte`, `qtd_anos`, `taxa_mensal`, `patrimonio`, `rendimento_carteira`, entre outros, deixam as fórmulas legíveis.
 
 ## Arquitetura
 
@@ -52,7 +52,7 @@ O fluxo é: `build_excel.py` cria a planilha inteira; `update_excel.py` e `fix_a
 
 ## Estrutura do repositório
 
-```
+```text
 excel-para-investimentos/
 ├── build_excel.py             # gera Simulador_FII.xlsx (Simulador + Perfis)
 ├── update_excel.py            # patch: dropdown de perfil, colunas e gráfico
@@ -94,11 +94,11 @@ Não há testes automatizados. Verificação manual executada:
 
 ## Decisões técnicas e trade-offs
 
-- **Fórmulas do Excel em vez de cálculo no Python**: o usuário muda o aporte e vê o resultado na hora, sem rodar nada; em troca, os valores não são verificáveis sem abrir o Excel.
-- **Ranges nomeados**: `=FV(taxa_mensal,qtd_anos*12,aporte*-1)` é legível e sobrevive a mudanças de linha; em troca, nomes precisam ser mantidos em sincronia com as células.
-- **Perfis em aba separada + `PROCV`**: a tabela de alocação vira dado editável; em troca, a chave composta `PERFIL-TIPO` precisa estar preenchida (papel do `fix_alocacao.py`).
-- **Scripts de patch em vez de um gerador único**: cada ajuste de layout ficou registrado como script; em troca, a ordem de execução importa e o patch mais antigo quebra no layout atual.
-- **Gráfico nativo do `openpyxl`**: sem imagem externa e atualiza com os dados; em troca, o estilo é limitado ao que a biblioteca expõe.
+- Fórmulas do Excel em vez de cálculo no Python: o usuário muda o aporte e vê o resultado na hora, sem rodar nada; em troca, os valores não são verificáveis sem abrir o Excel.
+- Ranges nomeados: `=FV(taxa_mensal,qtd_anos*12,aporte*-1)` é legível e sobrevive a mudanças de linha; em troca, nomes precisam ser mantidos em sincronia com as células.
+- Perfis em aba separada + `PROCV`: a tabela de alocação vira dado editável; em troca, a chave composta `PERFIL-TIPO` precisa estar preenchida (papel do `fix_alocacao.py`).
+- Scripts de patch em vez de um gerador único: cada ajuste de layout ficou registrado como script; em troca, a ordem de execução importa e o patch mais antigo quebra no layout atual.
+- Gráfico nativo do `openpyxl`: sem imagem externa e atualiza com os dados; em troca, o estilo é limitado ao que a biblioteca expõe.
 
 ## Limitações conhecidas e roadmap
 
